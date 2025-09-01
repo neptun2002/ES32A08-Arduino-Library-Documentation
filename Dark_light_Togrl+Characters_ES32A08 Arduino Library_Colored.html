@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ES32A08 Arduino Library Documentation</title>
+    <style>
+        /* CSS Variables for seamless theme switching */
+        :root {
+            --bg-color: linear-gradient(180deg, #f0f4f7 0%, #dce3e9 100%);
+            --text-color: #2c3e50;
+            --muted-text-color: #888;
+            --card-bg: rgba(255,255,255,0.95);
+            --sidebar-bg: rgba(255,255,255,0.9);
+            --border-color: rgba(0,0,0,0.05);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --secondary-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            --heading1-color: #fff;
+            --heading2-color: #0d87b6;
+            --heading3-color: #3498db;
+            --code-bg: #f8f8f8;
+            --code-border: rgba(0,0,0,0.1);
+            --syntax-comment: #998;
+            --syntax-keyword: #0077aa;
+            --syntax-type: #4e805f;
+            --syntax-string: #d14;
+            --syntax-number: #990099;
+            --syntax-function: #3498db;
+            --table-header-bg: linear-gradient(90deg,#3498db,#2980b9);
+            --table-row-even-bg: rgba(0,0,0,0.02);
+            --table-row-hover-bg: linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.05));
+            --note-bg: #e6f7ff;
+            --note-border: #3498db;
+            --note-text: #2980b9;
+            --warning-bg: #fff3e0;
+            --warning-border: #ff9800;
+            --warning-text: #e65100;
+            --example-bg: #e8f5e9;
+            --example-border: #4caf50;
+            --example-text: #2e7d32;
+        }
+
+        .dark-mode {
+            --bg-color: linear-gradient(180deg, #1c2a38 0%, #0d1217 100%);
+            --text-color: #e0e6ed;
+            --muted-text-color: #8993a0;
+            --card-bg: rgba(255,255,255,0.05);
+            --sidebar-bg: rgba(255,255,255,0.05);
+            --border-color: rgba(255,255,255,0.1);
+            --shadow: 0 10px 30px rgba(0,0,0,0.4);
+            --secondary-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            --heading1-color: #f8f9fa;
+            --heading2-color: #66d9ef;
+            --heading3-color: #a6e22e;
+            --code-bg: #1a1a1a;
+            --code-border: rgba(255,255,255,0.1);
+            --syntax-comment: #75715e;
+            --syntax-keyword: #f92672;
+            --syntax-type: #66d9ef;
+            --syntax-string: #e6db74;
+            --syntax-number: #ae81ff;
+            --syntax-function: #a6e22e;
+            --table-header-bg: linear-gradient(90deg,#555,#444);
+            --table-row-even-bg: rgba(255,255,255,0.03);
+            --table-row-hover-bg: rgba(255,255,255,0.1);
+            --note-bg: #1c3341;
+            --note-border: #3498db;
+            --note-text: #66d9ef;
+            --warning-bg: #473216;
+            --warning-border: #ff9800;
+            --warning-text: #ffb74d;
+            --example-bg: #1f3729;
+            --example-border: #4caf50;
+            --example-text: #a6e22e;
+        }
+
+        /* Reset & base */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        html, body { height: 100%; transition: background-color 0.3s; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+            padding: 30px 12px;
+            transition: all 0.3s ease;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+        /* Header */
+        header {
+            position: relative;
+            background: linear-gradient(90deg, #6c5ce7 0%, #30a9e7 50%, #4caf50 100%);
+            color: #f8f9fa;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        header h1 { font-size: 2.25rem; color: var(--heading1-color); letter-spacing: -0.5px; }
+        .subtitle { color: rgba(255,255,255,0.9); font-size: 1.05rem; margin-top: 6px; opacity: 0.95; }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .theme-toggle:hover { background: rgba(255,255,255,0.3); }
+        .theme-toggle svg { width: 20px; height: 20px; fill: #fff; }
+
+        /* Layout */
+        .content { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--sidebar-bg);
+            color: var(--text-color);
+            padding: 18px;
+            border-radius: 12px;
+            height: fit-content;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--secondary-shadow);
+        }
+        .sidebar h2 {
+            margin-bottom: 12px;
+            color: #6c5ce7;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+        }
+        .nav-list { list-style: none; margin-top: 8px; }
+        .nav-list li { margin-bottom: 8px; }
+        .sidebar a {
+            display: block;
+            padding: 8px 10px;
+            border-radius: 8px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 200ms ease;
+            font-weight: 600;
+        }
+        .sidebar a:hover { transform: translateX(6px); background: var(--border-color); color: #6c5ce7; box-shadow: inset 0 0 0 1px rgba(108,92,231,0.2); }
+
+        /* Main card */
+        .main-content {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        section { margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px dashed var(--border-color); }
+        h2 {
+            color: var(--heading2-color);
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+            display: inline-block;
+            padding-bottom: 6px;
+            border-bottom: 3px solid rgba(13,135,182,0.3);
+        }
+        h3 { color: var(--heading3-color); margin: 16px 0 10px; font-size: 1rem; }
+        h4 { color: #27ae60; margin-top: 10px; }
+
+        p { margin-bottom: 12px; color: var(--text-color); }
+        ul { margin-left: 18px; margin-bottom: 12px; }
+        li { margin-bottom: 6px; color: var(--text-color); }
+        
+        /* Images */
+        .board-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .dark-mode .board-image {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* Code & pre */
+        pre {
+            background: var(--code-bg);
+            border-radius: 10px;
+            padding: 16px;
+            overflow-x: auto;
+            margin: 14px 0;
+            border: 1px solid var(--code-border);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        }
+        code {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            display: block;
+            white-space: pre;
+        }
+
+        /* Syntax Highlighting */
+        .code-syntax .keyword { color: var(--syntax-keyword); }
+        .code-syntax .type { color: var(--syntax-type); }
+        .code-syntax .string { color: var(--syntax-string); }
+        .code-syntax .number { color: var(--syntax-number); }
+        .code-syntax .comment { color: var(--syntax-comment); font-style: italic; }
+        .code-syntax .function { color: var(--syntax-function); }
+        .code-syntax .operator { color: var(--text-color); }
+        .code-syntax .punctuation { color: var(--text-color); }
+        .code-syntax .macro { color: #ff7f00; }
+
+        /* Inline code badges */
+        .badge {
+            display: inline-block;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: linear-gradient(90deg,#ff80b0,#6c5ce7);
+            color: #f8f9fa;
+            font-size: 0.85rem;
+            margin-left: 8px;
+        }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 14px; text-align: left; font-size: 0.95rem; color: var(--text-color); }
+        th { background: var(--table-header-bg); color: #fff; font-weight: 700; }
+        tr:nth-child(even) td { background: var(--table-row-even-bg); }
+        tr:hover td { background: var(--table-row-hover-bg); }
+
+        /* Notes / warnings / examples */
+        .note {
+            background: var(--note-bg);
+            border-left: 6px solid var(--note-border);
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 8px;
+            color: var(--note-text);
+        }
+        .warning {
+            background: var(--warning-bg);
+            border-left: 6px solid var(--warning-border);
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 8px;
+            color: var(--warning-text);
+        }
+        .example {
+            background: var(--example-bg);
+            border-left: 6px solid var(--example-border);
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 8px;
+            color: var(--example-text);
+        }
+
+        /* Footer */
+        footer { text-align: center; margin-top: 26px; padding: 18px; color: var(--muted-text-color); font-size: 0.95rem; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .content { grid-template-columns: 1fr; }
+            .sidebar { order: 2; }
+            .main-content { order: 1; }
+        }
+
+        /* Small UI touches */
+        .muted { color: var(--muted-text-color); font-size: 0.92rem; }
+        .chip {
+            display:inline-block;
+            padding:6px 10px;
+            border-radius:999px;
+            background: linear-gradient(90deg,#ffab40,#ff7043);
+            color:#333;
+            font-weight:700;
+            margin-left:6px;
+            font-size:0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.76 4.957A.75.75 0 018.814 6.01L7.156 7.668a.75.75 0 01-1.057-1.06L7.76 4.957zM2.25 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H3a.75.75 0 01-.75-.75zM4.957 16.24a.75.75 0 011.06-1.06l1.657 1.657a.75.75 0 01-1.06 1.06l-1.657-1.657zM12 17.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V18a.75.75 0 01.75-.75zM16.24 19.043a.75.75 0 011.06-1.06l1.657 1.657a.75.75 0 01-1.06 1.06l-1.657-1.657zM17.25 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H18a.75.75 0 01-.75-.75zM19.043 7.76a.75.75 0 01-1.06 1.06l-1.657-1.657a.75.75 0 011.06-1.06l1.657 1.657zM12 6.75a5.25 5.25 0 100 10.5 5.25 5.25 0 000-10.5z" clip-rule="evenodd" /></svg>
+            </button>
+            <h1>ES32A08 Arduino Library <span class="chip">v1.0</span></h1>
+            <p class="subtitle">Complete documentation for the ES32A08 board control library — colorful, readable and easy to scan.</p>
+        </header>
+
+        <div class="content">
+            <div class="sidebar">
+                <h2>Navigation</h2>
+                <ul class="nav-list">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#board-overview">Board Overview</a></li>
+                    <li><a href="#board-schema">Board Schematic</a></li>
+                    <li><a href="#pin-definitions">Pin Definitions</a></li>
+                    <li><a href="#configuration">Configuration</a></li>
+                    <li><a href="#initialization">Initialization</a></li>
+                    <li><a href="#relay-control">Relay Control</a></li>
+                    <li><a href="#display-functions">Display Functions</a></li>
+                    <li><a href="#character-definitions">Character Definitions</a></li>
+                    <li><a href="#analog-inputs">Analog Inputs</a></li>
+                    <li><a href="#digital-inputs">Digital Inputs</a></li>
+                    <li><a href="#button-inputs">Button Inputs</a></li>
+                    <li><a href="#utility-functions">Utility Functions</a></li>
+                    <li><a href="#examples">Usage Examples</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <section id="overview">
+                    <h2>Overview</h2>
+                    <p>The ES32A08 library provides comprehensive control for the ES32A08 board, which includes:</p>
+                    <ul>
+                        <li>8 relays</li>
+                        <li>4-digit 7-segment display</li>
+                        <li>4 analog 4-20mA inputs</li>
+                        <li>4 analog 0-10V inputs</li>
+                        <li>8 digital inputs (via shift register)</li>
+                        <li>4 buttons</li>
+                        <li>Power LED indicator</li>
+                    </ul>
+                    <p>You can find and download the complete library from the official GitHub repository: <a href="https://github.com/naldoxable/ES32A08" target="_blank">https://github.com/naldoxable/ES32A08</a>.</p>
+                    <p class="muted">The library handles low-level operations such as shift register comms, display multiplexing, and analog conversion.</p>
+                </section>
+                
+                <section id="board-overview">
+                    <h2>Board Overview</h2>
+                    <p>This image provides a clear visual guide to the components and layout of the ES32A08 board.</p>
+                    <img src="ES32A08_Board.jpg" alt="A clear image of the ES32A08 board showing all components." class="board-image" onerror="this.onerror=null; this.src='https://placehold.co/800x600/2c3e50/f8f9fa?text=Image+Not+Found';">
+                </section>
+
+                <section id="board-schema">
+                    <h2>Board Schematic</h2>
+                    <p>This schematic diagram details the internal wiring and connections between all the components on the board.</p>
+                    <img src="ES32A08_Board_schema.jpeg" alt="A detailed schematic diagram of the ES32A08 board's internal connections." class="board-image" onerror="this.onerror=null; this.src='https://placehold.co/800x600/2c3e50/f8f9fa?text=Image+Not+Found';">
+                </section>
+
+                <section id="pin-definitions">
+                    <h2>Pin Definitions</h2>
+                    <p>The library uses the following predefined pin assignments:</p>
+
+                    <h3>Board Configuration</h3>
+                    <table>
+                        <tr><th>Constant</th><th>Value</th><th>Description</th></tr>
+                        <tr><td>PWR_LED_PIN</td><td>15</td><td>"PWR" board LED control pin</td></tr>
+                    </table>
+
+                    <h3>Shift Register Pins (74HC595D)</h3>
+                    <table>
+                        <tr><th>Constant</th><th>Value</th><th>Description</th></tr>
+                        <tr><td>DATA_PIN</td><td>13</td><td>Data pin for relay and display control</td></tr>
+                        <tr><td>LATCH_PIN</td><td>14</td><td>Latch pin</td></tr>
+                        <tr><td>CLOCK_PIN</td><td>27</td><td>Clock pin</td></tr>
+                        <tr><td>OE_PIN</td><td>4</td><td>Output enable pin</td></tr>
+                    </table>
+
+                    <h3>Digital Input Pins (74HC165)</h3>
+                    <table>
+                        <tr><th>Constant</th><th>Value</th><th>Description</th></tr>
+                        <tr><td>LOAD165_PIN</td><td>16</td><td>Parallel load pin</td></tr>
+                        <tr><td>CLK165_PIN</td><td>17</td><td>Clock pin</td></tr>
+                        <tr><td>DATA165_PIN</td><td>5</td><td>Data input pin</td></tr>
+                    </table>
+
+                    <h3>Private Pin Arrays</h3>
+                    <table>
+                        <tr><th>Array</th><th>Values</th><th>Description</th></tr>
+                        <tr><td>mAInputPins,[object Object],</td><td>{36, 39, 34, 35}</td><td>4-20mA input pins (In1 to In4)</td></tr>
+                        <tr><td>voltageInputPins,[object Object],</td><td>{32, 33, 25, 26}</td><td>0-10V input pins (V1 to V4)</td></tr>
+                        <tr><td>buttonPins,[object Object],</td><td>{18, 19, 21, 23}</td><td>Onboard buttons 1-4</td></tr>
+                    </table>
+                </section>
+
+                <section id="configuration">
+                    <h2>Configuration Constants</h2>
+                    <p>The library behavior can be customized with these configuration constants:</p>
+                    <table>
+                        <tr><th>Constant</th><th>Default Value</th><th>Description</th></tr>
+                        <tr><td>RESET_RELAY_ON</td><td>false</td><td>State of the relays at boot (true = all on, false = all off)</td></tr>
+                        <tr><td>RESET_LED_ON</td><td>true</td><td>State of the "PWR" LED at boot</td></tr>
+                        <tr><td>DIGIT_PERS</td><td>1000</td><td>Microseconds to hold each digit lit (persistence)</td></tr>
+                    </table>
+                </section>
+
+                <section id="initialization">
+                    <h2>Initialization</h2>
+
+                    <h3>begin()</h3>
+                    <p>Initializes the board, sets up pin modes, and creates a FreeRTOS task for display multiplexing.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">begin</span><span class="punctuation">()</span><span class="punctuation">;</code></pre>
+
+                    <div class="note"><strong>Note:</strong> This function must be called once in the setup() function of your Arduino sketch.</div>
+
+                    <h3>reset()</h3>
+                    <p>Resets the board to its initial state - opens all relays and clears the display.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">reset</span><span class="punctuation">()</span><span class="punctuation">;</code></pre>
+                </section>
+
+                <section id="relay-control">
+                    <h2>Relay Control Functions</h2>
+
+                    <h3>setRelay(int relay, bool state)</h3>
+                    <p>Sets the state of a single relay.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">setRelay</span><span class="punctuation">(</span><span class="type">int</span> relay, <span class="type">bool</span> state<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <p><strong>Parameters:</strong></p>
+                    <ul>
+                        <li><code class="badge">relay</code>: Relay number (0-7)</li>
+                        <li><code class="badge">state</code>: true to turn on, false to turn off</li>
+                    </ul>
+
+                    <h3>setRelays(unsigned long relayStates)</h3>
+                    <p>Sets all relays at once using a bitmask.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">setRelays</span><span class="punctuation">(</span><span class="type">unsigned</span> <span class="type">long</span> relayStates<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <p><strong>Parameters:</strong></p>
+                    <ul>
+                        <li><code class="badge">relayStates</code>: 8-bit value representing relay states (0b00000000 to 0b11111111)</li>
+                    </ul>
+
+                    <div class="example">
+                        <p><strong>Example:</strong></p>
+                        <pre><code class="code-syntax"><span class="comment">// Turn on relays 0, 2, and 7</span>
+<span class="keyword">board</span><span class="punctuation">.</span><span class="function">setRelays</span><span class="punctuation">(</span><span class="number">0b10000101</span><span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    </div>
+                </section>
+
+                <section id="display-functions">
+                    <h2>Display Functions</h2>
+
+                    <h3>display(const char *message)</h3>
+                    <p>Displays a 4-character message on the 7-segment display.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">display</span><span class="punctuation">(</span><span class="keyword">const</span> <span class="type">char</span> <span class="operator">*</span>message<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+
+                    <h3>display(int number)</h3>
+                    <p>Displays an integer number on the 4-digit display.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">display</span><span class="punctuation">(</span><span class="type">int</span> number<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <ul><li><code class="badge">number</code>: Integer value between -999 and 9999</li></ul>
+
+                    <div class="warning"><strong>Note:</strong> Numbers outside the range -999 to 9999 will display "--"</div>
+
+                    <h3>display(float number)</h3>
+                    <p>Displays a floating-point number with 2 decimal places.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">display</span><span class="punctuation">(</span><span class="type">float</span> number<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <ul><li><code class="badge">number</code>: Floating-point value between -999 and 9999</li></ul>
+
+                    <h3>clearDisplay()</h3>
+                    <p>Clears the entire 7-segment display.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">clearDisplay</span><span class="punctuation">()</span><span class="punctuation">;</code></pre>
+                </section>
+
+                <section id="character-definitions">
+                    <h2>Character Definitions</h2>
+                    <p>The library uses an internal lookup table to convert characters into their corresponding 7-segment display codes. The following code snippet shows the full mapping of supported characters.</p>
+                    <pre><code class="code-syntax"><span class="comment">// Char to segment conversion by LUT</span>
+<span class="type">uint8_t</span> ES32A08<span class="operator">::</span><span class="function">charToSegments</span><span class="punctuation">(</span><span class="type">char</span> c<span class="punctuation">)</span> <span class="punctuation">{</span>
+  <span class="keyword">switch</span> <span class="punctuation">(</span>c<span class="punctuation">)</span> <span class="punctuation">{</span>
+  <span class="keyword">case</span> <span class="string">'0'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00111111</span><span class="punctuation">;</span> <span class="comment">// 0</span>
+  <span class="keyword">case</span> <span class="string">'1'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00000110</span><span class="punctuation">;</span> <span class="comment">// 1</span>
+  <span class="keyword">case</span> <span class="string">'2'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01011011</span><span class="punctuation">;</span> <span class="comment">// 2</span>
+  <span class="keyword">case</span> <span class="string">'3'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01001111</span><span class="punctuation">;</span> <span class="comment">// 3</span>
+  <span class="keyword">case</span> <span class="string">'4'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01100110</span><span class="punctuation">;</span> <span class="comment">// 4</span>
+  <span class="keyword">case</span> <span class="string">'5'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01101101</span><span class="punctuation">;</span> <span class="comment">// 5</span>
+  <span class="keyword">case</span> <span class="string">'6'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01111101</span><span class="punctuation">;</span> <span class="comment">// 6</span>
+  <span class="keyword">case</span> <span class="string">'7'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00000111</span><span class="punctuation">;</span> <span class="comment">// 7</span>
+  <span class="keyword">case</span> <span class="string">'8'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01111111</span><span class="punctuation">;</span> <span class="comment">// 8</span>
+  <span class="keyword">case</span> <span class="string">'9'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01101111</span><span class="punctuation">;</span> <span class="comment">// 9</span>
+  <span class="keyword">case</span> <span class="string">' '</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00000000</span><span class="punctuation">;</span> <span class="comment">// white space</span>
+  <span class="keyword">case</span> <span class="string">'.'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b10000000</span><span class="punctuation">;</span> <span class="comment">// decimal point</span>
+  <span class="keyword">case</span> <span class="string">'-'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01000000</span><span class="punctuation">;</span> <span class="comment">// score</span>
+  <span class="keyword">case</span> <span class="string">'_'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00001000</span><span class="punctuation">;</span> <span class="comment">// underscore</span>
+  <span class="keyword">case</span> <span class="string">'A'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01110111</span><span class="punctuation">;</span> <span class="comment">// A</span>
+  <span class="keyword">case</span> <span class="string">'a'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01011111</span><span class="punctuation">;</span> <span class="comment">// a</span>
+  <span class="keyword">case</span> <span class="string">'B'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'b'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01111100</span><span class="punctuation">;</span> <span class="comment">// B-b</span>
+  <span class="keyword">case</span> <span class="string">'C'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00111001</span><span class="punctuation">;</span> <span class="comment">// C</span>
+  <span class="keyword">case</span> <span class="string">'c'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01011000</span><span class="punctuation">;</span> <span class="comment">// c</span>
+  <span class="keyword">case</span> <span class="string">'D'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'d'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01011110</span><span class="punctuation">;</span> <span class="comment">// D-d</span>
+  <span class="keyword">case</span> <span class="string">'E'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01111001</span><span class="punctuation">;</span> <span class="comment">// E</span>
+  <span class="keyword">case</span> <span class="string">'e'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01111011</span><span class="punctuation">;</span> <span class="comment">// e</span>
+  <span class="keyword">case</span> <span class="string">'F'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'f'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01110001</span><span class="punctuation">;</span> <span class="comment">// F-f</span>
+  <span class="keyword">case</span> <span class="string">'G'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'g'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01101111</span><span class="punctuation">;</span> <span class="comment">// G-g</span>
+  <span class="keyword">case</span> <span class="string">'H'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01110110</span><span class="punctuation">;</span> <span class="comment">// H</span>
+  <span class="keyword">case</span> <span class="string">'h'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01110100</span><span class="punctuation">;</span> <span class="comment">// h</span>
+  <span class="keyword">case</span> <span class="string">'I'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00000110</span><span class="punctuation">;</span> <span class="comment">// I</span>
+  <span class="keyword">case</span> <span class="string">'i'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00010000</span><span class="punctuation">;</span> <span class="comment">// i</span>
+  <span class="keyword">case</span> <span class="string">'J'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'j'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00011110</span><span class="punctuation">;</span> <span class="comment">// J-j</span>
+  <span class="keyword">case</span> <span class="string">'L'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00111000</span><span class="punctuation">;</span> <span class="comment">// L</span>
+  <span class="keyword">case</span> <span class="string">'l'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00011000</span><span class="punctuation">;</span> <span class="comment">// l</span>
+  <span class="keyword">case</span> <span class="string">'M'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'m'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00110111</span><span class="punctuation">;</span> <span class="comment">// M-m</span>
+  <span class="keyword">case</span> <span class="string">'N'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'n'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01010100</span><span class="punctuation">;</span> <span class="comment">// N-n</span>
+  <span class="keyword">case</span> <span class="string">'O'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'o'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01011100</span><span class="punctuation">;</span> <span class="comment">// O-o</span>
+  <span class="keyword">case</span> <span class="string">'P'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'p'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01110011</span><span class="punctuation">;</span> <span class="comment">// P-p</span>
+  <span class="keyword">case</span> <span class="string">'Q'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'q'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01100111</span><span class="punctuation">;</span> <span class="comment">// Q-q</span>
+  <span class="keyword">case</span> <span class="string">'R'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'r'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01010000</span><span class="punctuation">;</span> <span class="comment">// R-r</span>
+  <span class="keyword">case</span> <span class="string">'S'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'s'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01101101</span><span class="punctuation">;</span> <span class="comment">// S-s</span>
+  <span class="keyword">case</span> <span class="string">'T'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'t'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01111000</span><span class="punctuation">;</span> <span class="comment">// T-t</span>
+  <span class="keyword">case</span> <span class="string">'U'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00111110</span><span class="punctuation">;</span> <span class="comment">// U</span>
+  <span class="keyword">case</span> <span class="string">'u'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00011100</span><span class="punctuation">;</span> <span class="comment">// u</span>
+  <span class="keyword">case</span> <span class="string">'Y'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'y'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01100110</span><span class="punctuation">;</span> <span class="comment">// Y-y</span>
+  <span class="keyword">case</span> <span class="string">'Z'</span><span class="punctuation">:</span>
+  <span class="keyword">case</span> <span class="string">'z'</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b01011011</span><span class="punctuation">;</span> <span class="comment">// Z-z</span>
+
+  <span class="keyword">default</span><span class="punctuation">:</span>
+    <span class="keyword">return</span> <span class="number">0b00000000</span><span class="punctuation">;</span> <span class="comment">// Blank if not found</span>
+  <span class="punctuation">}</span>
+<span class="punctuation">}</span></code></pre>
+                </section>
+
+                <section id="analog-inputs">
+                    <h2>Analog Input Functions</h2>
+
+                    <h3>readAnalogmA(int channel)</h3>
+                    <p>Reads a 4-20mA analog input and returns the current value in mA.</p>
+                    <pre><code class="code-syntax"><span class="type">float</span> <span class="function">readAnalogmA</span><span class="punctuation">(</span><span class="type">int</span> channel<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <ul><li><code class="badge">channel</code>: Input channel (0-3)</li></ul>
+                    <p><strong>Returns:</strong> Current value in milliamps (4.0 to 20.0)</p>
+
+                    <h3>readAnalogVoltage(int channel)</h3>
+                    <p>Reads a 0-10V analog input and returns the voltage value.</p>
+                    <pre><code class="code-syntax"><span class="type">float</span> <span class="function">readAnalogVoltage</span><span class="punctuation">(</span><span class="type">int</span> channel<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <ul><li><code class="badge">channel</code>: Input channel (0-3)</li></ul>
+                    <p><strong>Returns:</strong> Voltage value (0.0 to 10.0)</p>
+
+                    <h3>rawReadAnalogVoltage(int channel)</h3>
+                    <p>Reads the raw ADC value from a 0-10V input.</p>
+                    <pre><code class="code-syntax"><span class="type">int</span> <span class="function">rawReadAnalogVoltage</span><span class="punctuation">(</span><span class="type">int</span> channel<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <ul><li><code class="badge">channel</code>: Input channel (0-3)</li></ul>
+                    <p><strong>Returns:</strong> Raw ADC value (0-4095)</p>
+
+                    <div class="warning"><strong>Note:</strong> Invalid channel numbers (outside 0-3) will return 0 for all analog functions.</div>
+                </section>
+
+                <section id="digital-inputs">
+                    <h2>Digital Input Functions</h2>
+
+                    <h3>readDigitalInputs()</h3>
+                    <p>Reads all 8 digital inputs at once.</p>
+                    <pre><code class="code-syntax"><span class="type">uint8_t</span> <span class="function">readDigitalInputs</span><span class="punctuation">()</span><span class="punctuation">;</code></pre>
+                    <p><strong>Returns:</strong> 8-bit value representing the state of all digital inputs (bitmask)</p>
+
+                    <h3>readDigitalInput(int inputNumber)</h3>
+                    <p>Reads the state of a single digital input.</p>
+                    <pre><code class="code-syntax"><span class="type">bool</span> <span class="function">readDigitalInput</span><span class="punctuation">(</span><span class="type">int</span> inputNumber<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <ul><li><code class="badge">inputNumber</code>: Input number (1-8)</li></ul>
+                    <p><strong>Returns:</strong> true if input is active, false otherwise</p>
+
+                    <div class="warning"><strong>Note:</strong> Input numbers outside the range 1-8 will return false.</div>
+                </section>
+
+                <section id="button-inputs">
+                    <h2>Button Input Functions</h2>
+
+                    <h3>readButton(int buttonNumber)</h3>
+                    <p>Reads the state of a single button.</p>
+                    <pre><code class="code-syntax"><span class="type">bool</span> <span class="function">readButton</span><span class="punctuation">(</span><span class="type">int</span> buttonNumber<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <ul><li><code class="badge">buttonNumber</code>: Button number (1-4)</li></ul>
+                    <p><strong>Returns:</strong> true if button is pressed, false otherwise</p>
+                </section>
+
+                <section id="utility-functions">
+                    <h2>Utility Functions</h2>
+
+                    <h3>setPWRLED(bool state)</h3>
+                    <p>Controls the state of the PWR LED.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">setPWRLED</span><span class="punctuation">(</span><span class="type">bool</span> state<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                    <ul><li><code class="badge">state</code>: true to turn on, false to turn off</li></ul>
+
+                    <h3>Private Functions</h3>
+                    <p>The following functions are used internally by the library:</p>
+
+                    <h4>sendToShiftRegister()</h4>
+                    <p>Sends relay and display data to the shift registers.</p>
+                    <pre><code class="code-syntax"><span class="type">void</span> <span class="function">sendToShiftRegister</span><span class="punctuation">()</span><span class="punctuation">;</code></pre>
+
+                    <h4>charToSegments(char c)</h4>
+                    <p>Converts a character to its 7-segment representation.</p>
+                    <pre><code class="code-syntax"><span class="type">uint8_t</span> <span class="function">charToSegments</span><span class="punctuation">(</span><span class="type">char</span> c<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+
+                    <h4>updateRegisters(void *instance)</h4>
+                    <p>FreeRTOS task that continuously updates the display registers.</p>
+                    <pre><code class="code-syntax"><span class="keyword">static</span> <span class="type">void</span> <span class="function">updateRegisters</span><span class="punctuation">(</span><span class="type">void</span> <span class="operator">*</span>instance<span class="punctuation">)</span><span class="punctuation">;</code></pre>
+                </section>
+
+                <section id="examples">
+                    <h2>Usage Examples</h2>
+
+                    <h3>Basic Example</h3>
+                    <pre><code class="code-syntax"><span class="macro">#include</span> <span class="string">&lt;ES32A08.h&gt;</span>
+<span class="function">ES32A08</span> <span class="keyword">board</span><span class="punctuation">;</span>
+
+<span class="type">void</span> <span class="function">setup</span><span class="punctuation">()</span> <span class="punctuation">{</span>
+  <span class="keyword">board</span><span class="punctuation">.</span><span class="function">begin</span><span class="punctuation">()</span><span class="punctuation">;</span>
+  <span class="keyword">board</span><span class="punctuation">.</span><span class="function">display</span><span class="punctuation">(</span><span class="string">"INIT"</span><span class="punctuation">)</span><span class="punctuation">;</span>
+  <span class="function">delay</span><span class="punctuation">(</span><span class="number">1000</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="type">void</span> <span class="function">loop</span><span class="punctuation">()</span> <span class="punctuation">{</span>
+  <span class="comment">// Read analog inputs</span>
+  <span class="type">float</span> current <span class="operator">=</span> <span class="keyword">board</span><span class="punctuation">.</span><span class="function">readAnalogmA</span><span class="punctuation">(</span><span class="number">0</span><span class="punctuation">)</span><span class="punctuation">;</span>
+  <span class="type">float</span> voltage <span class="operator">=</span> <span class="keyword">board</span><span class="punctuation">.</span><span class="function">readAnalogVoltage</span><span class="punctuation">(</span><span class="number">1</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+  <span class="comment">// Display values</span>
+  <span class="keyword">board</span><span class="punctuation">.</span><span class="function">display</span><span class="punctuation">(</span>voltage<span class="punctuation">)</span><span class="punctuation">;</span>
+
+  <span class="comment">// Control relays based on button press</span>
+  <span class="keyword">if</span> <span class="punctuation">(</span><span class="keyword">board</span><span class="punctuation">.</span><span class="function">readButton</span><span class="punctuation">(</span><span class="number">1</span><span class="punctuation">))</span> <span class="punctuation">{</span>
+    <span class="keyword">board</span><span class="punctuation">.</span><span class="function">setRelay</span><span class="punctuation">(</span><span class="number">0</span><span class="punctuation">,</span> <span class="keyword">true</span><span class="punctuation">)</span><span class="punctuation">;</span>
+  <span class="punctuation">}</span> <span class="keyword">else</span> <span class="punctuation">{</span>
+    <span class="keyword">board</span><span class="punctuation">.</span><span class="function">setRelay</span><span class="punctuation">(</span><span class="number">0</span><span class="punctuation">,</span> <span class="keyword">false</span><span class="punctuation">)</span><span class="punctuation">;</span>
+  <span class="punctuation">}</span>
+
+  <span class="comment">// Read digital inputs</span>
+  <span class="type">bool</span> inputState <span class="operator">=</span> <span class="keyword">board</span><span class="punctuation">.</span><span class="function">readDigitalInput</span><span class="punctuation">(</span><span class="number">1</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+  <span class="function">delay</span><span class="punctuation">(</span><span class="number">100</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="punctuation">}</span></code></pre>
+
+                    <h3>Advanced Example</h3>
+                    <pre><code class="code-syntax"><span class="macro">#include</span> <span class="string">&lt;ES32A08.h&gt;</span>
+<span class="function">ES32A08</span> <span class="keyword">board</span><span class="punctuation">;</span>
+
+<span class="type">void</span> <span class="function">setup</span><span class="punctuation">()</span> <span class="punctuation">{</span>
+  <span class="keyword">board</span><span class="punctuation">.</span><span class="function">begin</span><span class="punctuation">()</span><span class="punctuation">;</span>
+
+  <span class="comment">// Display startup message</span>
+  <span class="keyword">board</span><span class="punctuation">.</span><span class="function">display</span><span class="punctuation">(</span><span class="string">"HELO"</span><span class="punctuation">)</span><span class="punctuation">;</span>
+  <span class="function">delay</span><span class="punctuation">(</span><span class="number">1000</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+  <span class="comment">// Turn on PWR LED</span>
+  <span class="keyword">board</span><span class="punctuation">.</span><span class="function">setPWRLED</span><span class="punctuation">(</span><span class="keyword">true</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="type">void</span> <span class="function">loop</span><span class="punctuation">()</span> <span class="punctuation">{</span>
+  <span class="comment">// Read all analog inputs</span>
+  <span class="keyword">for</span> <span class="punctuation">(</span><span class="type">int</span> i <span class="operator">=</span> <span class="number">0</span><span class="punctuation">;</span> i <span class="operator">&lt;</span> <span class="number">4</span><span class="punctuation">;</span> i<span class="operator">++</span><span class="punctuation">)</span> <span class="punctuation">{</span>
+    <span class="type">float</span> mA <span class="operator">=</span> <span class="keyword">board</span><span class="punctuation">.</span><span class="function">readAnalogmA</span><span class="punctuation">(</span>i<span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="type">float</span> voltage <span class="operator">=</span> <span class="keyword">board</span><span class="punctuation">.</span><span class="function">readAnalogVoltage</span><span class="punctuation">(</span>i<span class="punctuation">)</span><span class="punctuation">;</span>
+
+    <span class="comment">// Display values alternately</span>
+    <span class="keyword">if</span> <span class="punctuation">(</span><span class="function">millis</span><span class="punctuation">()</span> <span class="operator">%</span> <span class="number">2000</span> <span class="operator">&lt;</span> <span class="number">1000</span><span class="punctuation">)</span> <span class="punctuation">{</span>
+      <span class="keyword">board</span><span class="punctuation">.</span><span class="function">display</span><span class="punctuation">(</span>mA<span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="punctuation">}</span> <span class="keyword">else</span> <span class="punctuation">{</span>
+      <span class="keyword">board</span><span class="punctuation">.</span><span class="function">display</span><span class="punctuation">(</span>voltage<span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="punctuation">}</span>
+  <span class="punctuation">}</span>
+
+  <span class="comment">// Control relays based on digital inputs</span>
+  <span class="type">uint8_t</span> inputs <span class="operator">=</span> <span class="keyword">board</span><span class="punctuation">.</span><span class="function">readDigitalInputs</span><span class="punctuation">()</span><span class="punctuation">;</span>
+  <span class="keyword">board</span><span class="punctuation">.</span><span class="function">setRelays</span><span class="punctuation">(</span>inputs<span class="punctuation">)</span><span class="punctuation">;</span>
+
+  <span class="comment">// Flash display if button 2 is pressed</span>
+  <span class="keyword">if</span> <span class="punctuation">(</span><span class="keyword">board</span><span class="punctuation">.</span><span class="function">readButton</span><span class="punctuation">(</span><span class="number">2</span><span class="punctuation">))</span> <span class="punctuation">{</span>
+    <span class="keyword">board</span><span class="punctuation">.</span><span class="function">clearDisplay</span><span class="punctuation">()</span><span class="punctuation">;</span>
+    <span class="function">delay</span><span class="punctuation">(</span><span class="number">100</span><span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="keyword">board</span><span class="punctuation">.</span><span class="function">display</span><span class="punctuation">(</span><span class="string">"BTN2"</span><span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="function">delay</span><span class="punctuation">(</span><span class="number">100</span><span class="punctuation">)</span><span class="punctuation">;</span>
+  <span class="punctuation">}</span>
+
+  <span class="function">delay</span><span class="punctuation">(</span><span class="number">50</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="punctuation">}</span></code></pre>
+
+            </div>
+        </div>
+
+        <footer>
+            <p>ES32A08 Arduino Library Documentation | Created for educational purposes</p>
+        </footer>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const sunIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.76 4.957A.75.75 0 018.814 6.01L7.156 7.668a.75.75 0 01-1.057-1.06L7.76 4.957zM2.25 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H3a.75.75 0 01-.75-.75zM4.957 16.24a.75.75 0 011.06-1.06l1.657 1.657a.75.75 0 01-1.06 1.06l-1.657-1.657zM12 17.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V18a.75.75 0 01.75-.75zM16.24 19.043a.75.75 0 011.06-1.06l1.657 1.657a.75.75 0 01-1.06 1.06l-1.657-1.657zM17.25 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H18a.75.75 0 01-.75-.75zM19.043 7.76a.75.75 0 01-1.06 1.06l-1.657-1.657a.75.75 0 011.06-1.06l1.657 1.657zM12 6.75a5.25 5.25 0 100 10.5 5.25 5.25 0 000-10.5z" clip-rule="evenodd" /></svg>';
+        const moonIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.547 2.069a.75.75 0 01-.484.773A10.5 10.5 0 1012 21.75a.75.75 0 01-.89 1.258A12 12 0 1121.782 10.19a.75.75 0 01-.065.969.75.75 0 01-.986.066A10.51 10.51 0 0010.5 3.003c0-.414.336-.75.75-.75z" clip-rule="evenodd" /></svg>';
+
+        function applyTheme(isDark) {
+            if (isDark) {
+                body.classList.add('dark-mode');
+                themeToggle.innerHTML = moonIcon;
+            } else {
+                body.classList.remove('dark-mode');
+                themeToggle.innerHTML = sunIcon;
+            }
+        }
+
+        // Check for saved theme preference on page load
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            applyTheme(savedTheme === 'dark');
+        } else {
+            // Default to light mode and save it
+            applyTheme(false);
+            localStorage.setItem('theme', 'light');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-mode')) {
+                applyTheme(false);
+                localStorage.setItem('theme', 'light');
+            } else {
+                applyTheme(true);
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
